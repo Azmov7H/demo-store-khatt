@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>القطعة — خَطّ</title>
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/baloo.css">
+<link rel="stylesheet" href="assets/fonts/cairo.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<div class="topbar" aria-hidden="true"><div class="topbar__track">
+  <span>دروب ٠٣ نزل دلوقتي</span><span>·</span><span>١٢٠ قطعة بس</span><span>·</span>
+  <span>دروب ٠٣ نزل دلوقتي</span><span>·</span><span>١٢٠ قطعة بس</span><span>·</span>
+</div></div>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="logo" href="index.html"><span class="logo__box">خَطّ</span><span class="logo__lat" dir="ltr">KHATT</span></a>
+    <nav class="nav__links"><a href="shop.html">الدروب</a><a href="index.html#piece">القطعة</a><a href="index.html#look">لوك بوك</a><a href="index.html#about">عننا</a></nav>
+    <div class="nav__actions">
+      <button class="cartbtn" data-cart-open>السلة <span class="cartbtn__n" data-cart-count>0</span></button>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true"><a href="shop.html">الدروب</a><a href="index.html#piece">القطعة</a><a href="index.html#look">لوك بوك</a><a href="index.html#about">عننا</a><div class="menu__foot">القاهرة · الدروب الجاي ٢٦ ديسمبر</div></div>
+
+<main>
+  <nav class="crumbs"><a href="index.html">الرئيسية</a><span>/</span><a href="shop.html">الدروب</a><span>/</span><span id="crumb">—</span></nav>
+  <section class="pdp">
+    <div class="pdp__grid">
+      <div class="pdp__media"><span class="pdp__no" id="pNo"></span><img id="pImg" src="assets/img/p1.jpg" alt=""></div>
+      <div class="pdp__info">
+        <h1 class="pdp__title" id="pName">—</h1>
+        <p class="pdp__meta" id="pMeta"></p>
+        <p class="pdp__price" id="pPrice">—</p>
+        <p class="pdp__desc" id="pDesc"></p>
+
+        <div class="opt">
+          <p class="opt__label">المقاس</p>
+          <div class="opt__row" id="sizeRow"></div>
+        </div>
+
+        <div class="buy">
+          <div class="qty"><button id="qMinus" aria-label="تقليل">−</button><span id="qVal">1</span><button id="qPlus" aria-label="زيادة">+</button></div>
+          <button class="btn btn--acid" id="addBtn">أضف للسلة</button>
+        </div>
+
+        <div class="acc">
+          <details open><summary>المقاسات</summary><p id="pFit">—</p></details>
+          <details><summary>الشحن والاستبدال</summary><p>شحن ٢–٤ أيام عمل لكل المحافظات، مجاني فوق ١٥٠٠ ج.م. استبدال مقاس خلال ١٤ يوم بشرط العلبة سليمة.</p></details>
+          <details><summary>العناية</summary><p>غسيل بارد، مقلوب، بدون مجفف. الكاب والتوت: مسح بقطعة مبلولة بس.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="related"><h2>من نفس الدروب</h2><div class="grid" id="relatedGrid"></div></section>
+</main>
+
+<div class="stickybuy" id="stickyBuy">
+  <div class="stickybuy__p"><span id="sPrice">—</span><small id="sMeta"></small></div>
+  <button class="btn btn--acid" id="sAdd">أضف للسلة</button>
+</div>
+
+<footer class="foot">
+  <div class="foot__word">خَطّ</div>
+  <div class="foot__grid">
+    <div class="foot__col"><h4>المتجر</h4><a href="shop.html">الدروب</a><a href="index.html#piece">القطعة</a></div>
+    <div class="foot__col"><h4>المساعدة</h4><a href="#">المقاسات</a><a href="#">الاستبدال</a><a href="#">تواصل</a></div>
+    <div class="foot__col"><h4>تابعنا</h4><a href="#">إنستجرام</a><a href="#">تيك توك</a></div>
+    <div class="foot__col"><h4>الفرع</h4><a href="#">القاهرة — الزمالك</a></div>
+  </div>
+  <div class="foot__bottom"><span>© 2026 خَطّ — متجر تجريبي للعرض فقط</span><span>CAIRO</span></div>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="السلة">
+  <header class="drawer__head"><h3>السلة <span class="drawer__n" data-cart-count>0</span></h3><button class="drawer__close" data-cart-close aria-label="إغلاق">✕</button></header>
+  <div class="drawer__body" id="drawerBody"></div>
+  <footer class="drawer__foot">
+    <div class="drawer__row"><span>الإجمالي</span><span id="cartTotal">0 ج.م</span></div>
+    <p class="drawer__note">نسخة تجريبية — مفيش دفع حقيقي ولا شحن</p>
+    <button class="btn btn--acid btn--full" id="checkoutBtn">إتمام الطلب</button>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+<script>
+const EXTRA={
+  sneaker:{d:'نعل ٤ سم بامتصاص صدمات، جلد صناعي وشبك على الجوانب عشان الهوا يعدي. الوزن ٣٨٠ جم للفردة، وده أخف من نص سنيكرزات السوق في نفس الفئة.',fit:'المقاس مظبوط. لو رجلك عريضة، خد نص رقم أكبر. المقاسات ٣٩–٤٥.'},
+  hoodie:{d:'قطن ٤٥٠ جم، قصة واسعة، كابوشة مبطنة وجيب كانجارو. الطبعة على الظهر صغيرة ومش لامعة.',fit:'قصة واسعة. لو بتحب اللبس الضيق خد مقاس أصغر.'},
+  cap:{d:'كاب قطن بستة أجزاء، حزام خلفي معدني، ووش داخلي ليموني.',fit:'مقاس واحد بيتظبط بحزام خلفي.'},
+  tote:{d:'كانفس ١٦ أونصة، خياطة مزدوجة على الأكتاف، وبيشيل لابتوب ١٥ بوصة.',fit:'٤٢×٣٨ سم.'}
+};
+const id=new URLSearchParams(location.search).get('p')||'sneaker';
+const P=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
+const X=EXTRA[P.id];
+let size=P.sizes[0],qty=1;
+document.getElementById('pImg').src=P.img; document.getElementById('pImg').alt=P.name;
+document.getElementById('pName').textContent=P.name;
+document.getElementById('pMeta').textContent=P.meta;
+document.getElementById('pNo').textContent=P.no;
+document.getElementById('pPrice').textContent=money(P.price);
+document.getElementById('pDesc').textContent=X.d;
+document.getElementById('pFit').textContent=X.fit;
+document.getElementById('crumb').textContent=P.name;
+document.title=P.name+' — خَطّ';
+const row=document.getElementById('sizeRow');
+row.innerHTML=P.sizes.map((s,i)=>`<button class="opt__b${i===0?' on':''}" data-s="${s}">${s}</button>`).join('');
+row.querySelectorAll('.opt__b').forEach(b=>b.addEventListener('click',()=>{
+  row.querySelectorAll('.opt__b').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); size=b.dataset.s; sync();
+}));
+function sync(){
+  document.getElementById('qVal').textContent=qty;
+  document.getElementById('sPrice').textContent=money(P.price);
+  document.getElementById('sMeta').textContent=`مقاس ${size} · الكمية ${qty}`;
+}
+document.getElementById('qPlus').addEventListener('click',()=>{qty++;sync();});
+document.getElementById('qMinus').addEventListener('click',()=>{if(qty>1)qty--;sync();});
+function add(){ addToCart(P.id,qty,size); }
+document.getElementById('addBtn').addEventListener('click',add);
+document.getElementById('sAdd').addEventListener('click',add);
+document.getElementById('relatedGrid').innerHTML=PRODUCTS.filter(p=>p.id!==P.id).map(item).join('');
+document.querySelectorAll('#relatedGrid .reveal').forEach(el=>el.classList.add('in'));
+const sb=document.getElementById('stickyBuy');
+new IntersectionObserver(es=>es.forEach(e=>sb.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0)),{threshold:0}).observe(document.getElementById('addBtn'));
+sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+/* inner pages — خَطّ */
+.phead{max-width:1400px;margin:0 auto;padding:34px 16px 20px}
+.phead h1{font-size:clamp(40px,12vw,90px);line-height:.92;margin-bottom:10px}
+.phead p{font-size:13px;color:var(--grey);max-width:44ch}
+.pfilters{display:flex;gap:7px;padding:0 16px 22px;max-width:1400px;margin:0 auto;overflow-x:auto;scrollbar-width:none}
+.pfilters::-webkit-scrollbar{display:none}
+.pf{flex:0 0 auto;border:1.5px solid var(--line);padding:8px 14px;font-size:11.5px;font-weight:700;color:var(--grey);transition:all .25s}
+.pf.on{background:var(--acid);border-color:var(--acid);color:var(--black)}
+.shopgrid{max-width:1400px;margin:0 auto;padding:0 16px 50px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.pdp{max-width:1400px;margin:0 auto;padding:0 0 30px}
+.crumbs{font-size:10.5px;color:var(--grey);letter-spacing:.1em;padding:0 16px 12px;display:flex;gap:6px}
+.pdp__media{position:relative;border-block:2px solid var(--white);overflow:hidden;background:#151516}
+.pdp__media img{width:100%;aspect-ratio:1;object-fit:cover}
+.pdp__no{position:absolute;top:12px;inset-inline-start:12px;background:var(--acid);color:var(--black);font-family:"Baloo Bhaijaan 2",sans-serif;font-size:13px;padding:3px 8px}
+.pdp__info{padding:20px 16px 0}
+.pdp__title{font-size:clamp(30px,9vw,48px);line-height:1;margin-bottom:6px}
+.pdp__meta{font-size:12px;color:var(--grey);letter-spacing:.06em;margin-bottom:14px}
+.pdp__price{font-size:20px;font-weight:700;margin-bottom:16px}
+.pdp__desc{font-size:13.5px;line-height:1.95;color:#C9C9C3;max-width:48ch;margin-bottom:20px}
+.opt{margin-bottom:18px}
+.opt__label{font-size:10px;letter-spacing:.2em;color:var(--grey);margin-bottom:8px}
+.opt__row{display:flex;gap:6px;flex-wrap:wrap}
+.opt__b{min-width:46px;height:42px;padding:0 12px;border:1.5px solid var(--line);font-size:12.5px;font-weight:700;transition:all .2s}
+.opt__b:hover{border-color:var(--white)}
+.opt__b.on{background:var(--white);color:var(--black);border-color:var(--white)}
+.buy{display:flex;gap:8px;align-items:stretch;margin:22px 0 24px}
+.buy .qty{height:52px;padding:0 4px;border-width:2px}
+.buy .qty button{width:32px;height:100%;font-size:16px}
+.buy .btn{flex:1}
+.acc{border-top:2px solid var(--white)}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;padding:15px 0;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"+";color:var(--acid);font-size:17px}
+.acc details[open] summary::after{content:"−"}
+.acc p{font-size:12.5px;color:var(--grey);padding-bottom:15px;line-height:1.9;max-width:52ch}
+.related{max-width:1400px;margin:0 auto;padding:6px 16px 60px}
+.related h2{font-size:26px;margin-bottom:16px}
+.stickybuy{position:fixed;bottom:0;inset-inline:0;z-index:45;background:var(--black);border-top:2px solid var(--white);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .4s var(--ease)}
+.stickybuy.on{transform:none}
+.stickybuy__p{font-size:13px;font-weight:700}
+.stickybuy__p small{display:block;font-size:10px;color:var(--grey);font-weight:400}
+.stickybuy .btn{height:44px;padding:0 20px;font-size:13px}
+@media(min-width:760px){
+  .phead{padding:56px 26px 24px}
+  .pfilters,.shopgrid,.related{padding-inline:26px}
+  .grid{grid-template-columns:repeat(4,1fr);gap:14px}
+  .pdp{padding:0 26px 50px}
+  .pdp__grid{display:grid;grid-template-columns:1.1fr 1fr;gap:44px;align-items:start}
+  .pdp__media{border:2px solid var(--white);position:sticky;top:86px}
+  .pdp__media img{aspect-ratio:4/5}
+  .pdp__info{padding:4px 0 0}
+  .crumbs{padding-inline:0}
+  .stickybuy{display:none}
+}

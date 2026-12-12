@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدروب — خَطّ</title>
+<meta name="theme-color" content="#0B0B0C">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/baloo.css">
+<link rel="stylesheet" href="assets/fonts/cairo.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body>
+<div class="topbar" aria-hidden="true"><div class="topbar__track">
+  <span>دروب ٠٣ نزل دلوقتي</span><span>·</span><span>شحن مجاني فوق ١٥٠٠ ج.م</span><span>·</span><span>كميات محدودة</span><span>·</span>
+  <span>دروب ٠٣ نزل دلوقتي</span><span>·</span><span>شحن مجاني فوق ١٥٠٠ ج.م</span><span>·</span><span>كميات محدودة</span><span>·</span>
+</div></div>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a class="logo" href="index.html"><span class="logo__box">خَطّ</span><span class="logo__lat" dir="ltr">KHATT</span></a>
+    <nav class="nav__links"><a href="shop.html" aria-current="page">الدروب</a><a href="index.html#piece">القطعة</a><a href="index.html#look">لوك بوك</a><a href="index.html#about">عننا</a></nav>
+    <div class="nav__actions">
+      <button class="cartbtn" data-cart-open>السلة <span class="cartbtn__n" data-cart-count>0</span></button>
+      <button class="burger" id="burger" aria-label="القائمة" aria-expanded="false"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="menu" id="menu" aria-hidden="true"><a href="shop.html">الدروب</a><a href="index.html#piece">القطعة</a><a href="index.html#look">لوك بوك</a><a href="index.html#about">عننا</a><div class="menu__foot">القاهرة · الدروب الجاي ٢٦ ديسمبر</div></div>
+
+<main>
+  <header class="phead">
+    <p class="tag">دروب ٠٣</p>
+    <h1>الدروب</h1>
+    <p>أربع قطع، ١٢٠ قطعة من كل واحدة. لما تخلص، مفيش تاني.</p>
+  </header>
+  <div class="pfilters">
+    <button class="pf on" data-f="all">الكل</button>
+    <button class="pf" data-f="لبس">لبس</button>
+    <button class="pf" data-f="سنيكرز">سنيكرز</button>
+    <button class="pf" data-f="إكسسوار">إكسسوار</button>
+  </div>
+  <div class="shopgrid"><div class="grid" id="shopGrid"></div></div>
+</main>
+
+<footer class="foot">
+  <div class="foot__word">خَطّ</div>
+  <div class="foot__grid">
+    <div class="foot__col"><h4>المتجر</h4><a href="shop.html">الدروب</a><a href="index.html#piece">القطعة</a></div>
+    <div class="foot__col"><h4>المساعدة</h4><a href="#">المقاسات</a><a href="#">الاستبدال</a><a href="#">تواصل</a></div>
+    <div class="foot__col"><h4>تابعنا</h4><a href="#">إنستجرام</a><a href="#">تيك توك</a></div>
+    <div class="foot__col"><h4>الفرع</h4><a href="#">القاهرة — الزمالك</a></div>
+  </div>
+  <div class="foot__bottom"><span>© 2026 خَطّ — متجر تجريبي للعرض فقط</span><span>CAIRO</span></div>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true" aria-label="السلة">
+  <header class="drawer__head"><h3>السلة <span class="drawer__n" data-cart-count>0</span></h3><button class="drawer__close" data-cart-close aria-label="إغلاق">✕</button></header>
+  <div class="drawer__body" id="drawerBody"></div>
+  <footer class="drawer__foot">
+    <div class="drawer__row"><span>الإجمالي</span><span id="cartTotal">0 ج.م</span></div>
+    <p class="drawer__note">نسخة تجريبية — مفيش دفع حقيقي ولا شحن</p>
+    <button class="btn btn--acid btn--full" id="checkoutBtn">إتمام الطلب</button>
+  </footer>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/app.js"></script>
+<script>
+const CAT={sneaker:'سنيكرز',hoodie:'لبس',cap:'إكسسوار',tote:'إكسسوار'};
+const sg=document.getElementById('shopGrid');
+function render(f='all'){
+  const list=f==='all'?PRODUCTS:PRODUCTS.filter(p=>CAT[p.id]===f);
+  sg.innerHTML=list.map(item).join('');
+  sg.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+}
+render();
+document.querySelectorAll('.pf').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.pf').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on'); render(b.dataset.f);
+}));
+</script>
+</body>
+</html>
